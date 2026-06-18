@@ -1,0 +1,166 @@
+:root {
+    --bg-app: #f4f6f8;
+    --bg-card: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --primary: #319795;
+    --success: #38a169;
+    --accent: #dd6b20;
+    --danger: #e53e3e;
+    --border: #e2e8f0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* Layout de 3 Columnas Pro */
+.app-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr 340px;
+    height: 100vh;
+}
+
+@media (max-width: 1100px) {
+    .app-layout { grid-template-columns: 1fr; overflow-y: auto; height: auto; }
+    body { overflow: auto; }
+}
+
+aside, main {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    height: 100%;
+    border-right: 1px solid var(--border);
+}
+
+.panel-header { margin-bottom: 20px; }
+.panel-header h2 { font-size: 1.4rem; color: #1a202c; }
+.panel-header p { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Formularios Complejos */
+.panel-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.input-group { display: flex; gap: 8px; }
+.input-group input { flex: 2; }
+.input-group select { flex: 1; }
+
+textarea { height: 100px; resize: none; font-family: monospace; }
+
+/* Botones */
+.btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+}
+.btn-primary { background-color: var(--primary); color: white; }
+.btn-success { background-color: var(--success); color: white; }
+.btn-accent { background-color: var(--accent); color: white; width: 100%; }
+.btn:hover { filter: brightness(0.9); }
+
+/* Listas Interactivas (Despensa) */
+.interactive-list { list-style: none; }
+.pantry-item {
+    background: var(--bg-card);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* Centro: Núcleo del Planificador */
+.planner-core { background: #fff; }
+.main-header { margin-bottom: 30px; }
+.main-header h1 span { color: var(--primary); }
+
+.recipe-wizard, .weekly-schedule, .recipe-bank {
+    margin-bottom: 35px;
+}
+
+h3 { font-size: 1.1rem; margin-bottom: 12px; color: #4a5568; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.wizard-grid { display: flex; flex-direction: column; gap: 12px; }
+
+/* Grid de los días de la semana */
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+}
+
+.day-card {
+    background: var(--bg-app);
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px dashed #cbd5e0;
+}
+
+.day-card h4 { font-size: 0.9rem; margin-bottom: 8px; color: #2d3748; }
+
+.drop-slot {
+    background: #fff;
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--primary);
+    border: 1px solid var(--border);
+}
+
+/* Banco de Recetas */
+.recipes-flex { display: flex; gap: 10px; flex-wrap: wrap; }
+.recipe-chip {
+    background: #edf2f7;
+    padding: 8px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+.recipe-chip:hover { background: var(--primary); color: white; }
+
+/* Lista de Compras Calculada */
+.shopping-list { list-style: none; }
+.shop-item {
+    padding: 12px;
+    background: #fffaf0;
+    border-left: 4px solid var(--accent);
+    margin-bottom: 8px;
+    border-radius: 0 6px 6px 0;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+}
+
+.empty-notice { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-top: 20px; }
